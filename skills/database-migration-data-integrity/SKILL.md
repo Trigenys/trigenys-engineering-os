@@ -21,3 +21,6 @@ Migration plan, risk matrix, fixture tests, data integrity checks, rollback/rest
 
 ## TEOS shared requirements
 Follow canonical RAIDER when available; mark unknown formal controls PENDING. Record dated evidence and sources, write a unique docs/walkthrough for nontrivial work, coordinate Git branches/worktrees, avoid unnecessary tools and costs. Never claim execution or deployment without a run record. No production, destructive, privilege or paid changes without authorization.
+
+## Database engineering baseline
+Before schema, query, migration or persistence changes, apply [TDES v1.0](../../docs/quality/DATABASE_ENGINEERING_STANDARD.md). Inventory profiles and workload; catalogue scoped SQL queries, justify triggers/CTEs/window functions/views and indexes, capture plans and tests; use existing performance, backup and DevSecOps skills. Evidence and native engine version required; no unapproved production operations.
