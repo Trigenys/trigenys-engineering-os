@@ -18,3 +18,6 @@ Trace `requirement → acceptance criterion → test(s) → result`. CI must fai
 
 ## Security verification
 Apply the [Trigenys Secure Engineering Standard](SECURE_ENGINEERING_STANDARD.md), proposed v1.0. Profiles and controls require evidence tied to the artifact, applicability and official IDs verified. Mandatory failures/unknowns block release, not automatically documentation-only PRs. Risk exceptions explicit, scoped and expiring; no security compliance claim from metadata or scanner success. Preserve RAIDER impact-aware CI and budget.
+
+## Database engineering
+Apply [TDES v1.0](DATABASE_ENGINEERING_STANDARD.md) (proposed) to persistence changes. Require relevant query catalogue, negative integrity/authorization tests, migration compatibility/recovery evidence, plans and representative performance evidence, native dependency review. Distinguish EXPLAIN from benchmark and backup from restore. Scope CI to actual impact; no new paid service.
