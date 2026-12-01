@@ -22,3 +22,5 @@ This repository follows Trigenys RAIDER engineering principles: reusable, config
 - Cursor routing is advisory; subagent model IDs must be checked locally.
 
 - For every product/security/engineering task apply the proposed [Trigenys Secure Engineering Standard](docs/quality/SECURE_ENGINEERING_STANDARD.md) and existing `devsecops-engineering` skill. Evidence and applicability before compliance claims; do not duplicate shared controls, silently enable paid workflows, or weaken gates for performance.
+
+- For persistence, schema, SQL, indexes, migrations and data access, apply [TDES](docs/quality/DATABASE_ENGINEERING_STANDARD.md) and existing `database-migration-data-integrity`, `performance-engineering`, `backup-restore-drills` and `devsecops-engineering` skills. Reuse engine profiles, catalogue queries and record actual tests/plan evidence; no blanket SQL feature adoption.
