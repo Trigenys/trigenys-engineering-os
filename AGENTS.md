@@ -20,3 +20,5 @@ This repository follows Trigenys RAIDER engineering principles: reusable, config
 - For GitHub Actions, OIDC, deployment, backup or packaging work load matching Skills from `docs/skills/CI-SKILLS-MAP.md`; do not duplicate existing AppFactory reusable workflows.
 - CI green, artifact published, deployed and production-smoke passed are separate claims requiring separate evidence.
 - Cursor routing is advisory; subagent model IDs must be checked locally.
+
+- For every product/security/engineering task apply the proposed [Trigenys Secure Engineering Standard](docs/quality/SECURE_ENGINEERING_STANDARD.md) and existing `devsecops-engineering` skill. Evidence and applicability before compliance claims; do not duplicate shared controls, silently enable paid workflows, or weaken gates for performance.
