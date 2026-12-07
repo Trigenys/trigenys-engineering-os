@@ -93,6 +93,10 @@ The installer only copies files; it does **not** connect to cloud accounts, depl
 
 Skills go to the fewest folders the selected tools read (`--tools`, default `cursor,claude,codex`): Claude Code reads only `.claude/skills`, Codex only `.agents/skills`, and Cursor reads both plus `.cursor/skills`. The default therefore installs in `.claude/skills` and `.agents/skills`, not in all three. `--tools cursor` alone uses `.cursor/skills`, the only folder Cursor syncs to Cloud Agents. Cursor agent profiles are installed only when `cursor` is selected. **Compare the local installation made by another agent before updating it**. The existing local `~/.cursor/trigenys-engineering-os/` suite is not modified by this installer. See `docs/installation/LOCAL-SYNC.md` and `--help`.
 
+## Adaptive project lifecycle (live pilot)
+
+[TEOS Adaptive Project Lifecycle v0.1](skills/project-management/references/adaptive-project-lifecycle.md) governs idea-to-accepted-release delivery, proportionate to project size and risk. It reuses the existing project-management Skill, RAIDER and AppFactory; it does not add a hosted runtime. Use the [working templates](skills/project-management/references/templates.md) to adopt it on a live release, capture real effort where observable, forecast from dependencies, and close only on accepted evidence. Productivity estimates are not yet calibrated; the pilot uses existing projects rather than synthetic product campaigns.
+
 ## Task workflow
 
 1. Classify the task and select the smallest useful agent set.
