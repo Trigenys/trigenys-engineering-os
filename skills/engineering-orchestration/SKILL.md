@@ -8,6 +8,8 @@ description: Coordinate engineering work across experts without wasteful delegat
 ## Workflow
 Identify acceptance criteria, dependencies, ownership and smallest useful expert set. Separate analysis from implementation and independent verification. Avoid redundant subagents and simultaneous shared-file writes. Escalate only based on evidence.
 
+For work spanning a project, release or milestone, resolve the existing `project-management` Skill and its APL reference through native discovery (or sibling Skill directory). Use its sizing, gates, convergence and actuals rules to choose the next release-critical outcome. If unavailable, report the missing reference and retain the product's established gates; no fabricated status, estimates or acceptance. Do not duplicate an existing roadmap.
+
 ## Deliverables
 Task plan, owner/scope, assigned agents, checks, handoff.
 
