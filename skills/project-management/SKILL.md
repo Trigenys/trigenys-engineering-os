@@ -6,6 +6,8 @@ description: Manage delivery plans, risks, dependencies and stakeholder communic
 # project-management
 
 ## Workflow
+For project, release, or milestone planning and delivery, load [TEOS Adaptive Project Lifecycle v0.1](references/adaptive-project-lifecycle.md) and its [working templates](references/templates.md). Start from current evidence and the next release-critical outcome; tailor the gates to size and risk. Capture actual effort when observable, enforce scope/stop criteria, and distinguish implemented from accepted/closed. This is a live pilot; do not invent duration estimates or historical measurements. For a trivial standalone task use the smallest applicable subset.
+
 Use appropriate predictive/agile/hybrid practice. Establish objectives, WBS or backlog, dependencies, milestones, stakeholder map, forecast and risk register; avoid ceremony for trivial tasks. Replan from actual evidence.
 
 ## Deliverables
