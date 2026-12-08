@@ -62,6 +62,12 @@ Use one consistent granularity per analysis; avoid double counting work packages
 
 When agent timing is not observable, record session elapsed only if actually available; never convert text-generation latency or commit timestamps into agent active time. Capture aborted and incomplete work too.
 
+### Lightweight local session measurement
+
+The optional `../scripts/observe_session.py` helper measures monotonic elapsed time of a local command explicitly selected by the operator. Example, from the TEOS checkout: `python skills/project-management/scripts/observe_session.py --project pilot --work-item lot-1 --session session-001 --output observation.json -- python --version`. Use an existing directory outside tracked files for real records. The helper does not install agents, choose commands, call a provider API, capture output/arguments/prompts, or overwrite an observation. It runs only the specified command with inherited terminal and environment. Exit success is process success, not acceptance. A hard interruption may leave an incomplete or unreadable local record: do not reconstruct it as a completed run. On Windows choose a native executable or explicitly approved interpreter; validate compatibility locally.
+
+This produces an optional sanitized observation artifact, not a second planning manifest or a hosted collector. Agent-active time, human effort, tokens and cost are null unless supported by separate verified evidence; process elapsed includes idle/wait and is not imported as effort. Do not sum overlapping sessions as calendar time. Validate any provider-reported actuals and their scope before manual reconciliation in the existing project observation/Studio planning contract. Keep raw logs, prompts, identities and secrets local; publish only authorized aggregate evidence. Do not upload observations automatically. The existing Studio empirical v1 contract accepts PR/commit intervals and bounded capacity fields; it does not yet support session-level observations. Do not silently coerce these records into that schema; review a future compatible mapping with its owners.
+
 ## F. Release and project closure (G3/G4)
 
 - Release ID and exact artifact/commit, approved acceptance matrix and applicable quality gates:
