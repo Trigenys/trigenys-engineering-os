@@ -1,0 +1,55 @@
+# TEOS — Evidence-guided estimation v0.1 (pilot)
+
+Status: proposed companion to APL v0.1; no change to the lifecycle gates, authority, tolerance policy, or release acceptance. This method improves forecasts for existing work; it does not introduce a scheduler, collector, new skill, or mandatory campaign.
+
+## 1. Decision and units
+
+An estimate answers an explicit question: for which work package and which evidence endpoint? Distinguish:
+- active effort (agent-hours per agent, human minutes), measured only with attributable telemetry;
+- elapsed time to first scoped proof, first full-green required CI on an exact revision, requalification of an updated revision, merge, deployed smoke, and accepted closure;
+- benchmark runtime, process/session elapsed, queue and approval waits, costs. None implies another.
+
+Record start convention (declared authorized start, baseline publication, or observed event), endpoint convention (named last test proof, native workflow completion metadata, or another explicit event), exact source and precision. A native workflow updated_at is an observable terminal bound, not a measured job execution time. For multiple required workflows use the latest terminal successful bound on the same candidate. Never mix a documentary commit endpoint with qualification or accepted release. Failed runs, pending work and missing timestamps stay visible; elapsed to failure is not elapsed to success. Preserve alternate bounds as the same observation, not extra samples.
+
+## 2. Reference selection before estimating
+
+Classify the *work package*, separately from product XS–XL and criticality. Record work kind (design/documentation, reusable component change, prototype, provider integration, consumer integration, UI, multi-layer feature, migration, research), brownfield/greenfield, touched contracts/layers, reuse (adopt/adapt/build and evidence), required gates and runner/OS, novelty, parallel ownership/base-change risk, known blockers and human approvals. Counts of files, PRs or tests alone are not effort predictors.
+
+Filter prior records by compatible start/endpoint conventions, work kind, reuse, required gates/runtime and relevant risk conditions; retain exclusions and reasons. Use the same project/stack and runner where relevant. Never assume consecutive increments or nested corrections are independent observations. A comparable reference can inform judgment even at n=1, but must be labeled a single precedent. If no comparable evidence exists, use a bottom-up engineering estimate with explicit assumptions and bounded discovery. No default universal productivity multiplier, project-size duration, or conversion from calendar minutes to active hours.
+
+For each eligible class, record n, min, median, max, source date/range, observed vs original forecast error, and count below/within/above the judgment range. Keep failure/correction-inclusive observations visible as a risk cohort; do not silently discard them. These are descriptive statistics, not quantiles or confidence intervals. Report censored/pending records separately, including the elapsed lower bound when available. Do not mix endpoints to compute a central duration. A cross-class range-coverage count can diagnose estimation practice, not estimate a probability of success.
+
+## 3. Forecast construction
+
+Before first authorized change, publish a dedicated versioned baseline, left unedited, with evidence of publication before the first observed change; declare unobservable earlier work. Post subsequent evidence as a linked record with the same ID. Reforecast only remaining work, preserve original baseline and reason for revision.
+
+For each scenario O/L/P (optimistic/likely/pessimistic):
+1. Break work into necessary outcomes using existing issue IDs. List reused and new work, dependencies, required evidence and assigned resource. Estimate active effort bottom-up independently, including review/rework; use N/A for genuinely absent work and UNKNOWN where no credible estimate is possible.
+2. Build an elapsed-time schedule of sequential and parallel phases: discovery/design, implementation, required tests/CI, review, any applicable migration/deployment/acceptance. Use comparable elapsed references as anchors for the *matching interval*, with explicit adjustments for scope/reuse/gates; otherwise use transparent judgment. State the anchor, sample size, rationale and units. Do not automatically multiply a previous estimate by a historical actual/forecast ratio.
+3. Model contingency paths separately: technical correction and requalification, base reconciliation and exact-revision proof, external dependency/approval. Include expected risk paths in the scenario with justification; retain plausible adverse paths and do not narrow ranges just because earlier clean increments were fast. If a conditional reconciliation is separately forecast, add it only on a scenario where it is required and not already included in the qualification duration. Never count the same CI or correction twice. Do not invent a probability of a failure from the small pilot.
+4. Calculate elapsed times on the dependency/resource graph. For a known acyclic finish-to-start graph with fixed duration d_i, ES_i=max(EF_j for predecessors, resource availability and other applicable constraints), EF_i=ES_i+d_i; schedule shared-resource work without overlaps, enforce actual capacity and work calendars. Independent branches join at the latest required finish, not the sum. A CPM longest path ignoring capacity and an effort/capacity bound are lower bounds under their assumptions, not a feasible delivery date. Unknown external dependencies yield a conditional forecast or UNKNOWN end date; never set unknown waits to zero. Do not sum effort and calendar estimates.
+5. Check finite nonnegative bounds and O<=L<=P, same endpoint and scope across scenarios, complete dependencies, no cycles, no double count, mandatory gates and resource assumptions. If assumptions differ, label the paths explicitly. Record forecast basis, risks, owner and review trigger; forecasts are scenarios, not P50/P80/P90 or a commitment.
+
+### Planning without fabricated precision
+
+Use the narrowest relevant unit, rounding outward when useful, and keep the forecast conditional until gates and capacity are known. Where CI dominates a small task, the comparable observed full-green duration is often more informative than a guessed code-writing duration, but a historical CI interval is not a guaranteed floor. For an independent optional path, preserve a distinct conditional range rather than padding every clean task uniformly. Research uses a bounded question, admissible comparator, budget and stop condition; a defensible FAIL can be a completed research outcome without being a product PASS.
+
+## 4. Observation and learning
+
+Use the existing templates and product evidence. One primary observation per agreed work package/endpoint; retain failure history, nested corrections and later requalification envelope. If a first full-green baseline is qualified and main then changes, freeze that endpoint and record later reconciliation separately; if the baseline includes corrections before first green, include them in the primary elapsed envelope. The parent envelope includes all intervening gaps; the sum of disjoint measured windows excludes gaps and is not active effort. Overlapping windows are never summed as wall time.
+
+For original likely forecast L>0 and actual matching endpoint A, signed error = (A-L)/L; absolute error = abs(A-L); judgment-range coverage = O<=A<=P. If L=0, relative error is undefined; do not divide. For missing actual, do not calculate error. Report descriptive median and sample count per comparable class, plus failures, censored records and range misses. Assess new forecasts prospectively; fitting the same historical records is not validation. No statistical coefficient or probability claim until a reviewed method, comparable sample adequacy and independent prospective validation justify it. Do not demand extra experiments just to reach an arbitrary count.
+
+### Evidence examples (public records, reviewed 2026-12-12)
+
+- [Experimental prototype proof](https://github.com/Trigenys/Virtual-Learn/issues/58#issuecomment-7521729319): three linked scoped test-proof windows, distinct from full-workflow and documentary endpoints. A documentary observation is explicitly separate. A failed unrelated mandatory gate prevents promotion to product acceptance.
+- [Frontend qualification](https://github.com/Trigenys/trigenys-studio/issues/66#issuecomment-7548743605): 409 seconds from baseline publication to native full-green, central forecast 10800 seconds. The distinct 407.8289149-second terminal-log bound is not a second sample. The later 3735-second interval to merge is unattributed, not active effort.
+- [Multi-layer qualification with correction](https://github.com/Trigenys/trigenys-studio/issues/66#issuecomment-7550010382): 1613 seconds to full-green versus 900/2700/7200 seconds forecast. Failed window 598 seconds, failure-to-corrective-commit 412 seconds (not measured correction effort), corrective commit to full-green 603 seconds. Sum 1613 seconds; signed error -40.2593%, within judgment range. The alternate log bound is the same sample. No accepted closure inferred.
+
+These examples illustrate computations and boundary rules, not recommended default durations. Detailed non-public project evidence remains in its authorized source; no replicated public observation registry. The cross-project pilot is small, linked and incomplete at G4, with unmeasured active effort. No claim of productivity or release-date accuracy.
+
+## 5. Handoff to existing planning infrastructure
+
+TEOS owns this method. Canonical project issues own evidence, approved estimates and remaining work; AppFactory transports reviewed source-pinned planning manifests; Studio owns existing resource-constrained scheduling, risk analysis and reforecast capabilities. Use existing PERT/CPM and portfolio scheduling only with their stated input semantics, resource constraints and approved assumptions. A calendar observation is not an effort-hour input. Do not force APL baseline-to-CI or nested correction records into existing empirical v1 commit-to-evidence/PR-to-merge kinds, overwrite their endpoint, substitute null active effort, or feed elapsed seconds to PERT effort. Keep observations linked in existing issues until a compatible reviewed mapping exists. Do not generate empirical P50/P90 from these small cohorts; existing scenario simulation remains labeled assumption-based. No changes to Studio API, AppFactory manifests, local installations or production by adopting this reference.
+
+Acceptance for the method: baseline/actual separation, endpoint matching, no duplicates, unknown handling, risk paths and resource constraints explicit; applicable product gates unchanged. Use naturally occurring next work, not a new calibration campaign. Review this companion after a real forecast decision exposes a limitation; preserve APL v0.1 baseline.
